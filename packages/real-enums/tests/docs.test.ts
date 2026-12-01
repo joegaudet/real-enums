@@ -62,3 +62,14 @@ test('the site has link-preview meta with an absolute 1200x630 PNG card', () => 
   expect(png.subarray(1, 4).toString()).toBe('PNG')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })
+
+// The landing page links back to the Ember Workbench page, which lists all of Joe's Ember tools.
+test('the site footer links to the Ember Workbench page', () => {
+  const footer = /<footer[\s\S]*?<\/footer>/.exec(read('../../../docs/site/index.html'))?.[0] ?? ''
+  expect(footer).toMatch(
+    /<a href="https:\/\/joegaudet\.com\/ember-workbench\/"[\s\S]*?Part of Ember Workbench<\/a/,
+  )
+  expect(footer).toMatch(
+    /<img\s+src="https:\/\/joegaudet\.com\/ember-workbench\/images\/logo\.svg"\s+alt=""/,
+  )
+})
