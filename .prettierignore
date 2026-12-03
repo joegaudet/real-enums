@@ -4,3 +4,5 @@ pnpm-lock.yaml
 coverage/
 .claude/
 examples/*/package-lock.json
+scripts/workbench-footer/
+docs/site/workbench-footer.css
