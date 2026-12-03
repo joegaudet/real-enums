@@ -64,8 +64,8 @@
           <li class="wide-only"><a href="#why">Why</a></li>
           <li><a href="guide/">Guide</a></li>
           <li><a href="api/">API</a></li>
-          <li><a href="#ember">Ember</a></li>
-          <li><a href="#react">React</a></li>
+          <li class="wide-only"><a href="#ember">Ember</a></li>
+          <li class="wide-only"><a href="#react">React</a></li>
           <li class="wide-only"><a href="#examples">Examples</a></li>
           <li><a href="https://github.com/joegaudet/real-enums">GitHub</a></li>
         </ul>
@@ -73,18 +73,25 @@
     </nav>
 
     <header class="hero-band">
+      <div class="wood" aria-hidden="true"></div>
+      <script>
+        // A new wood grain on each load: a random seed and grain size.
+        ;(() => {
+          const wood = document.currentScript.previousElementSibling
+          const s = Math.floor(Math.random() * 10000)
+          const f = `${(0.0004 + Math.random() * 0.0004).toFixed(5)} ${(0.007 + Math.random() * 0.005).toFixed(4)}`
+          const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='none'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='2' seed='${s}'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.83  0 0 0 0 0.64  1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0'/></feComponentTransfer></filter><rect width='1600' height='900' filter='url(#g)'/></svg>`
+          wood.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`
+        })()
+      </script>
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Enums for TypeScript, Ember and React</p>
-          <h1>
-            Your API sends strings. Your UI gets
-            <span class="gradient-text">real enums</span>.
-          </h1>
+          <h1>Turn API strings into <span class="gradient-text">enums with behaviour</span>.</h1>
           <p class="hero-sub">
-            Enums that are classes: the label, the badge colour and what comes next live on the
-            value, not in an <code>if</code> ladder in every template. Adapters turn the strings
-            your server sends into enum instances, for WarpDrive and ember-data, TanStack Query,
-            SWR, RTK Query, Apollo and urql, and back into strings on the way out.
+            Each enum is a class. The label, the badge colour and the next step are on the value.
+            Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql
+            convert the strings when they arrive and when they go back.
           </p>
           <div class="hero-actions">
             <a href="#install" role="button">Get started</a>
@@ -259,7 +266,7 @@
     <main class="container">
       <section id="why">
         <p class="eyebrow">Why</p>
-        <h2>Ask the value, not the template</h2>
+        <h2>Put the label and the colour on the value</h2>
         <p>
           A status that arrives as a string gets the same <code>if</code> ladder in every template
           that shows it, and each copy drifts. Put the answers on the value once, and every template
@@ -389,7 +396,7 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
 
       <section id="match">
         <p class="eyebrow">Branch on it</p>
-        <h2>Handle every case, or it doesn't compile</h2>
+        <h2>The compiler checks that you handle each case</h2>
         <p>
           <code>match</code> is checked by the compiler, like Scala's <code>match</code> on a sealed
           type. Cases are the static members, one case can take several, and
@@ -520,7 +527,7 @@ export default class Order extends Model {
 
       <section id="react">
         <p class="eyebrow">React</p>
-        <h2>Whatever fetches your data</h2>
+        <h2>Adapters for React data libraries</h2>
         <p>
           Each adapter is a few lines over one shared mapper, tested against the real library: a
           real <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a
@@ -710,7 +717,7 @@ const schema = realEnum(OrderState)</code></pre>
 
       <section id="api">
         <p class="eyebrow">Reference</p>
-        <h2>The whole API</h2>
+        <h2>API reference</h2>
         <div class="overflow-auto">
           <table class="striped">
             <thead>
