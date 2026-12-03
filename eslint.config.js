@@ -12,6 +12,8 @@ export default tseslint.config(
       'docs/**',
       // The site assembled for a local preview (CONTRIBUTING.md, The website).
       '_site/**',
+      // The copy of the shared Workbench footer kit (workbench-footer.json).
+      'scripts/workbench-footer/**',
     ],
   },
   js.configs.recommended,
