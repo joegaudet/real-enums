@@ -1,5 +1,13 @@
 # @real-enums/apollo
 
+## 2.3.1
+
+### Patch Changes
+
+- Updated dependencies [179971b]
+- Updated dependencies [fe73ccf]
+  - @real-enums/core@2.3.1
+
 ## 2.3.0
 
 ### Patch Changes

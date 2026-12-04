@@ -1,5 +1,12 @@
 # @real-enums/core
 
+## 2.3.1
+
+### Patch Changes
+
+- 179971b: Doc comments on `Enum`, `Enum.value`, `Enum.id`, `Enum.codec`, `EnumCodec.serialize`, `StandardSchemaResult` and warp-drive's `EnumTransform` methods, which now show in editors and in the API reference at https://joegaudet.com/real-enums/api/.
+- fe73ccf: Type checks in package source use `@sindresorhus/is` (`isString`, `isFunction`, …) instead of `typeof`, and a lint rule keeps it that way. `@sindresorhus/is` is a new runtime dependency.
+
 ## 2.3.0
 
 ### Minor Changes
