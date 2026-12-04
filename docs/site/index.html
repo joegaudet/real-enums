@@ -6,7 +6,7 @@
     <title>real-enums</title>
     <meta
       name="description"
-      content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions live on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
+      content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions are getters on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
     />
     <link rel="canonical" href="https://joegaudet.com/real-enums/" />
     <!-- Link previews (Slack, X, LinkedIn, iMessage). The card's source is docs/social-card.html. -->
@@ -18,7 +18,7 @@
     />
     <meta
       property="og:description"
-      content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions live on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
+      content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions are getters on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
     />
     <meta property="og:url" content="https://joegaudet.com/real-enums/" />
     <meta property="og:image" content="https://joegaudet.com/real-enums/social-card.png" />
@@ -90,8 +90,8 @@
           <h1>Turn API strings into <span class="gradient-text">enums with behaviour</span>.</h1>
           <p class="hero-sub">
             Each enum is a class. The label, the badge colour and the next step are on the value.
-            Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql
-            convert the strings when they arrive and when they go back.
+            Adapters convert the strings when they arrive and when they go back. The adapters
+            support WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql.
           </p>
           <div class="hero-actions">
             <a href="#install" role="button">Get started</a>
@@ -269,8 +269,8 @@
         <h2>Put the label and the colour on the value</h2>
         <p>
           A status that arrives as a string gets the same <code>if</code> ladder in every template
-          that shows it, and each copy drifts. Put the answers on the value once, and every template
-          asks it instead.
+          that shows it. Over time, the copies become different. Put the answers on the value once.
+          Then every template asks the value instead.
         </p>
         <div class="grid">
           <article>
@@ -293,7 +293,7 @@
 {{#if order.state.advanceLabel}}
   &lt;button&gt;{{order.state.advanceLabel}}&lt;/button&gt;
 {{/if}}</code></pre>
-            <p>And the dropdown builds itself:</p>
+            <p>The enum also gives the dropdown its options:</p>
             <pre><code class="language-handlebars">{{#each OrderState.values as |state|}}
   &lt;option value={{state.value}}&gt;{{state.label}}&lt;/option&gt;
 {{/each}}</code></pre>
@@ -336,8 +336,8 @@
             </svg>
             <h3>Lenient, or strict</h3>
             <p>
-              A state the client doesn't know yet reads <code>undefined</code>, not a crash. Ask for
-              strict with a Standard Schema validator.
+              A state the client does not know yet reads <code>undefined</code>, not a crash. For
+              strict validation, use a Standard Schema validator.
             </p>
           </article>
         </div>
@@ -347,8 +347,8 @@
         <p class="eyebrow">Define one</p>
         <h2>An enum is a class with static members</h2>
         <p>
-          Each value is a static instance, declared with <code>Cls.of(value)</code>. Everything else
-          is an ordinary getter, so it can be as rich as the domain needs.
+          Each value is a static instance. Declare it with <code>Cls.of(value)</code>. Everything
+          else is an ordinary getter, so it can be as complex as the domain needs.
         </p>
         <pre><code class="language-typescript">import { Enum, is, isNot } from '@real-enums/core'
 
@@ -387,10 +387,10 @@ OrderState.Shipped.label // 'Shipped'
 JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></pre>
         <p>
           <code>@is()</code> and <code>@isNot()</code> are named after the static member they test.
-          Lookups like <code>next</code> are tables keyed by <code>value</code>, so adding a state
-          is one line per table. In Ember, where decorators are compiled with legacy semantics,
-          write <code>@is() declare isPending: boolean</code>; Vite 8 leaves decorators alone, so a
-          React app on Vite adds a small transform (the examples show one).
+          Lookups like <code>next</code> are tables keyed by <code>value</code>. To add a state, add
+          one line to each table. In Ember, where the build compiles decorators with legacy
+          semantics, write <code>@is() declare isPending: boolean</code>. Vite 8 does not transform
+          decorators, so a React app on Vite adds a small transform (see the examples).
         </p>
       </section>
 
@@ -398,11 +398,11 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
         <p class="eyebrow">Branch on it</p>
         <h2>The compiler checks that you handle each case</h2>
         <p>
-          <code>match</code> is checked by the compiler, like Scala's <code>match</code> on a sealed
-          type. Cases are the static members, one case can take several, and
-          <code>.otherwise()</code> is the catch-all.
+          The compiler checks <code>match</code>, like Scala's <code>match</code> on a sealed type.
+          Cases are the static members, and one case can take several. <code>.otherwise()</code> is
+          the catch-all.
         </p>
-        <p>Say returns become a state:</p>
+        <p>Suppose that you add a state for returns:</p>
         <pre><code class="language-typescript">static Returned = OrderState.of('returned')</code></pre>
         <div class="grid">
           <article>
@@ -422,7 +422,9 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
 statusText(OrderState.Returned) // undefined, and no one is told</code></pre>
           </article>
           <article>
-            <header>After: a <code>match</code> that won't, until it's handled</header>
+            <header>
+              After: a <code>match</code> that does not compile until it handles the new state
+            </header>
             <pre><code class="language-typescript">const statusText = (state: OrderState) =&gt;
   OrderState.match(state)
     .when([OrderState.Pending, OrderState.Shipped], () =&gt; 'In progress')
@@ -434,13 +436,14 @@ statusText(OrderState.Returned) // undefined, and no one is told</code></pre>
   has no call signatures.</code></pre>
             <p>
               The error names the member left out. Add
-              <code>.when([OrderState.Returned], () =&gt; 'Returned')</code> and it compiles.
+              <code>.when([OrderState.Returned], () =&gt; 'Returned')</code>. Then the code
+              compiles.
             </p>
           </article>
         </div>
         <p>
-          A member handled twice, or a string where a member belongs, is a type error too. More in
-          the <a href="guide/#match">guide</a>.
+          A member handled twice, or a string where a member belongs, is a type error too. The
+          <a href="guide/#match">guide</a> has more.
         </p>
       </section>
 
@@ -450,12 +453,12 @@ statusText(OrderState.Returned) // undefined, and no one is told</code></pre>
         <p>
           <code>@real-enums/warp-drive</code> has a Transformation for schema records and a
           transform for <code>@attr</code> on Models. Both turn the cached string into an enum on
-          read and back into the string on save. Works with WarpDrive 5.8 and later, in Vite and
-          classic builds alike. Building forms?
+          read and back into the string on save. The package works with WarpDrive 5.8 and later, in
+          Vite and in classic builds. For forms,
           <a href="https://joegaudet.com/ember-formwright/">Formwright</a> takes enum classes as
-          select options through <code>@ember-formwright/real-enums</code>, and
+          select options through <code>@ember-formwright/real-enums</code>.
           <a href="https://joegaudet.com/ember-joinery/">Joinery</a> (shadcn/ui for Ember) renders
-          those fields with its own selects and radio groups. Modelling behaviour?
+          those fields with its own selects and radio groups. For behaviour,
           <a href="https://joegaudet.com/switchyard/">switchyard</a>'s statecharts use real enums as
           their states: <code>class FetchState extends State</code>, and <code>@is()</code>,
           <code>match()</code> and labels work on <code>machine.state</code>.
@@ -500,8 +503,9 @@ export default class Order extends Model {
 }</code></pre>
             <p>
               <small
-                >Legacy transforms run in the serializer, so load through an adapter or
-                <code>store.pushPayload</code>; a raw <code>store.push</code> skips it.</small
+                >Legacy transforms run in the serializer. Load data through an adapter or
+                <code>store.pushPayload</code>. A raw <code>store.push</code> skips the
+                serializer.</small
               >
             </p>
           </article>
@@ -529,9 +533,9 @@ export default class Order extends Model {
         <p class="eyebrow">React</p>
         <h2>Adapters for React data libraries</h2>
         <p>
-          Each adapter is a few lines over one shared mapper, tested against the real library: a
-          real <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a
-          real Graphcache.
+          Each adapter is a few lines over one shared mapper. Its tests use the real library: a real
+          <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a real
+          Graphcache.
         </p>
 
         <details open>
@@ -544,9 +548,9 @@ const selectOrders = enumSelect&lt;Order[]&gt;({ state: OrderState, 'lines.statu
 
 const { data } = useQuery({ queryKey: ['orders'], queryFn: fetchOrders, select: selectOrders })</code></pre>
           <p>
-            Mapping happens in <code>select</code>, so the cache, <code>dehydrate</code> and
-            persisters keep plain JSON, and structural sharing keeps the result stable across
-            identical refetches.
+            The adapter maps the fields in <code>select</code>, so the cache,
+            <code>dehydrate</code> and persisters keep plain JSON. Structural sharing keeps the
+            result stable across identical refetches.
           </p>
         </details>
 
@@ -592,8 +596,8 @@ const cache = new InMemoryCache({
   typePolicies: { Order: { fields: { state: enumField(OrderState) } } },
 })</code></pre>
           <p>
-            Reads return enums; the normalized cache keeps the raw strings, however they were
-            written.
+            Reads return enums. The normalized cache keeps the raw strings, whether a write passes
+            strings or enums.
           </p>
         </details>
 
@@ -624,9 +628,9 @@ const schema = realEnum(OrderState)</code></pre>
         <p class="eyebrow">Playground</p>
         <h2>Try it live</h2>
         <p>
-          The same orders screen in six apps, each open on StackBlitz in your browser. Only the data
-          wiring differs: the badge, the button copy and the filter all come from the enum. Every
-          app's test suite runs in CI.
+          Six apps show the same orders screen. You can open each one on StackBlitz, in your
+          browser. Only the data wiring differs. The badge, the button copy and the filter all come
+          from the enum. Every app's test suite runs in CI.
         </p>
         <div class="overflow-auto">
           <table class="striped">
@@ -796,11 +800,12 @@ const schema = realEnum(OrderState)</code></pre>
           </table>
         </div>
         <p>
-          Walked through in the <a href="guide/">guide</a>, with every detail in the
+          The <a href="guide/">guide</a> explains the API. The
           <a href="https://github.com/joegaudet/real-enums/tree/main/packages/real-enums#readme"
             >package README</a
-          >, including upgrading from 1.x. Writing code with an AI agent? Point it at
-          <a href="llms.txt"><code>llms.txt</code></a
+          >
+          has every detail, including the upgrade from 1.x. If you write code with an AI agent,
+          point it at <a href="llms.txt"><code>llms.txt</code></a
           >.
         </p>
       </section>
