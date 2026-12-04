@@ -81,7 +81,8 @@
         <p class="eyebrow">Getting started</p>
         <h2>Install</h2>
         <p>
-          One package for the enum itself, plus the adapter for your data layer if you have one.
+          Install one package for the enum itself. Then add the adapter for your data layer, if you
+          have one.
         </p>
         <pre><code class="language-bash">npm i @real-enums/core</code></pre>
         <div class="overflow-auto">
@@ -132,8 +133,8 @@
         <p class="eyebrow">Getting started</p>
         <h2>Define an enum</h2>
         <p>
-          An enum is a class. Each value is a static member declared with
-          <code>Cls.of(value)</code>; everything else is an ordinary getter.
+          An enum is a class. Each value is a static member. Declare it with
+          <code>Cls.of(value)</code>. Everything else is an ordinary getter.
         </p>
         <pre><code class="language-typescript">import { Enum, is, isNot } from '@real-enums/core'
 
@@ -177,7 +178,7 @@ OrderState.Shipped.label // 'Shipped'
 JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></pre>
         <p>
           <code>new OrderState('pending')</code> makes the same instance, but its type is plain
-          <code>OrderState</code>, so <a href="#match"><code>match</code></a> cannot tell it from
+          <code>OrderState</code>. Thus <a href="#match"><code>match</code></a> cannot tell it from
           the other members. Use <code>of</code>.
         </p>
       </section>
@@ -186,8 +187,8 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
         <p class="eyebrow">Using enums</p>
         <h2>Behaviour on the value</h2>
         <p>
-          The label, the badge class and what comes next are getters, so templates ask the value
-          instead of repeating an <code>if</code> ladder wherever the state appears.
+          The label, the badge class and what comes next are getters. Templates thus ask the value.
+          They do not repeat an <code>if</code> ladder wherever the state appears.
         </p>
         <pre><code class="language-handlebars">&lt;span class={{order.state.className}}&gt;{{order.state.label}}&lt;/span&gt;
 {{#if order.state.advanceLabel}}
@@ -201,7 +202,7 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
           A lookup that only some members answer, like <code>next</code>, is a table keyed by
           <code>value</code>. When every member needs an answer, use
           <a href="#match"><code>match</code></a
-          >, so a new member cannot be forgotten.
+          >, so that you cannot forget a new member.
         </p>
       </section>
 
@@ -224,8 +225,8 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
         <p class="eyebrow">Using enums</p>
         <h2>Exhaustive matching</h2>
         <p>
-          <code>Cls.match(value)</code> branches on a member with the compiler checking that every
-          member is handled, like a Scala <code>match</code> on a sealed type. Cases are the static
+          <code>Cls.match(value)</code> branches on a member. The compiler checks that you handle
+          every member, like a Scala <code>match</code> on a sealed type. Cases are the static
           members themselves, never strings, and one case can take several.
         </p>
         <pre><code class="language-typescript">const statusText = (state: OrderState) =&gt;
@@ -258,9 +259,7 @@ const canEdit = (state: OrderState) =&gt;
               </tr>
               <tr>
                 <td>A member is handled twice</td>
-                <td>
-                  The second <code>.when</code> rejects it: only unhandled members are accepted.
-                </td>
+                <td>The second <code>.when</code> rejects it: only unhandled members are valid.</td>
               </tr>
               <tr>
                 <td>A string instead of a member</td>
@@ -269,7 +268,7 @@ const canEdit = (state: OrderState) =&gt;
               <tr>
                 <td>A member declared with <code>new</code></td>
                 <td>
-                  <code>.match()</code> returns an error type telling you to declare members with
+                  <code>.match()</code> returns an error type that tells you to declare members with
                   <code>Cls.of()</code>.
                 </td>
               </tr>
@@ -277,23 +276,23 @@ const canEdit = (state: OrderState) =&gt;
           </table>
         </div>
         <p>
-          Adding a member breaks every <code>.exhaustive()</code> on that enum until it is handled,
-          which is the point. <code>.otherwise(fn)</code> is the catch-all and turns the check off
-          for that match. The first <code>.when</code> that lists the value wins, and its handler
-          gets the value, typed as the members it listed.
+          When you add a member, every <code>.exhaustive()</code> on that enum breaks until you
+          handle the member. This is intentional. <code>.otherwise(fn)</code> is the catch-all and
+          turns the check off for that match. The first <code>.when</code> that lists the value
+          applies. Its handler gets the value, typed as the members that it listed.
         </p>
         <h3>Why not <code>if</code> or <code>switch</code>?</h3>
         <p>
-          TypeScript narrows <code>===</code> only for literal types like strings, not for objects,
-          so an <code>if</code> chain or <code>switch</code> over members is never narrowed, and no
-          lint rule can tell a case is missing. <code>match</code> gets each member its own type
-          from <code>of</code> and tracks which are left itself.
+          TypeScript narrows <code>===</code> only for literal types like strings, not for objects.
+          Thus TypeScript never narrows an <code>if</code> chain or <code>switch</code> over
+          members. No lint rule can find a missing case. <code>match</code> gets a separate type for
+          each member from <code>of</code>. It tracks the remaining members itself.
         </p>
         <h3>Where it is checked</h3>
         <p>
-          In <code>tsc</code>. Vite and Babel strip types without checking them, so run
-          <code>tsc --noEmit</code> in CI. Plain JavaScript and templates get the runtime only,
-          where <code>.exhaustive()</code> throws for a value no case listed. A value typed
+          <code>tsc</code> does the check. Vite and Babel strip types but do not check them. Run
+          <code>tsc --noEmit</code> in CI. Plain JavaScript and templates get only the runtime
+          check: <code>.exhaustive()</code> throws for a value that no case listed. A value typed
           <code>any</code> skips the check.
         </p>
         <h3>Limits</h3>
@@ -304,13 +303,13 @@ const canEdit = (state: OrderState) =&gt;
           </li>
           <li>
             <code>of</code> needs a public constructor. It passes extra constructor arguments
-            through (<code>Icon.of('open', '🟢')</code>), but an enum with a
+            through (<code>Icon.of('open', '🟢')</code>). An enum with a
             <code>private constructor</code> declares members with <code>new</code> and cannot use
             <code>match</code>.
           </li>
           <li>
-            <code>of</code> throws if the class already has a member with that value, since two
-            members with one value would share a type.
+            <code>of</code> throws if the class already has a member with that value. Two members
+            with one value would share a type.
           </li>
         </ul>
       </section>
@@ -319,14 +318,14 @@ const canEdit = (state: OrderState) =&gt;
         <p class="eyebrow">Going further</p>
         <h2>Data layers</h2>
         <p>
-          Your API sends strings. Each adapter turns them into members on the way in and back into
-          strings on the way out, and is a few lines over one shared mapper.
+          Your API sends strings. Each adapter turns them into members on the way in, and back into
+          strings on the way out. Each adapter is a few lines over one shared mapper.
         </p>
         <ul>
           <li>
             <strong>Ember:</strong> one <code>enum</code> transform for <code>@attr</code> on
-            Models, added to the app for you, and Transformations from one map for schema records.
-            <a href="../#ember">Setup</a>.
+            Models, and Transformations from one map for schema records. The package adds the
+            transform to your app. <a href="../#ember">Setup</a>.
           </li>
           <li>
             <strong>React:</strong> TanStack Query <code>select</code>, SWR fetchers, RTK Query
@@ -391,9 +390,9 @@ export default useRecommendedStore({
         <p class="eyebrow">Going further</p>
         <h2>Validation</h2>
         <p>
-          <code>realEnum(Cls)</code> is a strict Standard Schema v1 validator, for anything that
-          takes one: TanStack Form, tRPC, Hono and others. Anything but one of the enum's values or
-          members is an issue.
+          <code>realEnum(Cls)</code> is a strict Standard Schema v1 validator. Use it with anything
+          that takes one, for example TanStack Form, tRPC and Hono. Anything but one of the enum's
+          values or members is an issue.
         </p>
         <pre><code class="language-typescript">import { realEnum } from '@real-enums/core'
 
@@ -405,10 +404,11 @@ realEnum(OrderState)['~standard'].validate('nope') // { issues: [...] }</code></
         <p class="eyebrow">Going further</p>
         <h2>Translating labels</h2>
         <p>
-          Give an enum a <code>static i18n</code> key and set a translator once: its labels go
-          through it, with the id <code>&lt;key&gt;.&lt;value&gt;</code>, the English label as the
-          gettext msgid and the key as context. The key is explicit because minifiers rename
-          classes. An enum without one, or one that overrides <code>label</code>, stays English.
+          Give an enum a <code>static i18n</code> key. Set a translator once. Then the enum's labels
+          go through the translator. The id is <code>&lt;key&gt;.&lt;value&gt;</code>, the gettext
+          msgid is the English label, and the context is the key. The key is explicit because
+          minifiers rename classes. An enum without a key, or an enum that overrides
+          <code>label</code>, stays English.
         </p>
         <pre><code class="language-typescript">import { Enum, messagesFor, setTranslator } from '@real-enums/core'
 
@@ -426,8 +426,8 @@ Priority.High.label // translator.t({ id: 'priority.high', message: 'High', cont
 export const messages = messagesFor(Priority)</code></pre>
         <p>
           <code>label</code> calls the translator on every read, so in Ember a tracked
-          <code>locale</code> re-renders it. The types follow the contract msgid shares with
-          ember-joinery and ember-formwright; real-enums has no i18n dependency.
+          <code>locale</code> re-renders it. The types follow the contract that msgid shares with
+          ember-joinery and ember-formwright. real-enums has no i18n dependency.
         </p>
       </section>
 
@@ -442,9 +442,9 @@ export const messages = messagesFor(Priority)</code></pre>
         <ol>
           <li>Declare members with <code>Cls.of('value')</code>, never <code>new</code>.</li>
           <li>
-            When every member needs an answer, use <code>Cls.match(value)</code> and end with
-            <code>.exhaustive()</code>. Not <code>if</code>/<code>else</code>, not
-            <code>switch</code>, not a lookup table. Tables keyed by <code>value</code> are for
+            When every member needs an answer, use <code>Cls.match(value)</code>. End with
+            <code>.exhaustive()</code>. Do not use <code>if</code>/<code>else</code>,
+            <code>switch</code> or a lookup table. Tables keyed by <code>value</code> are for
             lookups only some members answer, like <code>next</code>.
           </li>
           <li>
@@ -452,16 +452,15 @@ export const messages = messagesFor(Priority)</code></pre>
             (<code>'pending'</code>).
           </li>
           <li>
-            Use <code>.otherwise()</code> only when a fallback is truly intended; it turns the check
-            off.
+            Use <code>.otherwise()</code> only when you intend a fallback. It turns the check off.
           </li>
           <li>
             Compare members with <code>===</code> or a predicate like <code>isPending</code>, not
             with their string value.
           </li>
           <li>
-            Fix a <code>match</code> type error by handling the member it names, never with a cast
-            or <code>@ts-expect-error</code>.
+            To fix a <code>match</code> type error, handle the member that it names. Do not use a
+            cast or <code>@ts-expect-error</code>.
           </li>
         </ol>
       </section>
