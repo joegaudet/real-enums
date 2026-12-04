@@ -1,0 +1,7 @@
+{
+  "repo": "joegaudet/real-enums",
+  "npm": {
+    "packages": "packages/*"
+  },
+  "pages": true
+}
