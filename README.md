@@ -5,7 +5,7 @@ value, not in an `if`/`else` ladder in every template that shows it. With adapte
 the strings your API sends into enum instances, for Ember (WarpDrive and ember-data) and for
 React's data libraries.
 
-**Site, docs and live examples: https://joegaudet.com/real-enums/**
+**Site, docs and live examples: https://ember-workbench.dev/real-enums/**
 
 | Package                                                 | For                                                                                 |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |

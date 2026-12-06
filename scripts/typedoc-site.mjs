@@ -1,4 +1,4 @@
-// TypeDoc plugin for the API reference at joegaudet.com/real-enums/api/:
+// TypeDoc plugin for the API reference at ember-workbench.dev/real-enums/api/:
 //
 // - Each page gets the marketing site's link-preview card and JSON-LD, which TypeDoc has no
 //   option for (it writes the canonical link and sitemap itself, from hostedBaseUrl).
@@ -7,7 +7,7 @@
 //   also hold links TypeDoc can't resolve.
 import { Converter, JSX, ReflectionKind } from 'typedoc'
 
-const SITE = 'https://joegaudet.com/real-enums/'
+const SITE = 'https://ember-workbench.dev/real-enums/'
 const CARD = `${SITE}social-card.png`
 
 const fromStdLib = reflection =>

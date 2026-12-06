@@ -1,6 +1,6 @@
 # @real-enums/urql
 
-[real-enums](https://joegaudet.com/real-enums/) for urql's Graphcache: a resolver that reads
+[real-enums](https://ember-workbench.dev/real-enums/) for urql's Graphcache: a resolver that reads
 enums out of the cache.
 
 ```bash

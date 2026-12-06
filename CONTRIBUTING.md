@@ -55,7 +55,7 @@ way.
 
 ## The website
 
-[joegaudet.com/real-enums](https://joegaudet.com/real-enums/) is built from `docs/site/`:
+[ember-workbench.dev/real-enums](https://ember-workbench.dev/real-enums/) is built from `docs/site/`:
 hand-written pages on Pico.css with one shared `site.css`, no build step. `index.html` is the
 landing page, `guide/index.html` the guide, and `llms.txt` the rules AI coding agents read.
 `.github/workflows/pages.yml` deploys it on every push to `main` that touches `docs/site/`.
