@@ -5,6 +5,8 @@ section; run them, don't assume them.
 
 ## Keep the website in sync
 
+Read https://ember-workbench.dev/BRAND.md before a change to the site, the guide or a demo.
+
 The site at `docs/site/` is hand-written HTML, not generated. When a change touches
 anything it shows (packages, adapters, examples, or an API used in one of its snippets),
 update `docs/site/` in the same PR. The checklist is **The website** in CONTRIBUTING.md;
