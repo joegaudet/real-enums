@@ -16,7 +16,7 @@
     "url": "git+https://github.com/joegaudet/real-enums.git",
     "directory": "packages/warp-drive"
   },
-  "homepage": "https://joegaudet.com/real-enums/",
+  "homepage": "https://ember-workbench.dev/real-enums/",
   "bugs": "https://github.com/joegaudet/real-enums/issues",
   "type": "module",
   "types": "./dist/index.d.ts",

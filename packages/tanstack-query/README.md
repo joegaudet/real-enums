@@ -1,6 +1,6 @@
 # @real-enums/tanstack-query
 
-[real-enums](https://joegaudet.com/real-enums/) for TanStack Query: a `select` that turns
+[real-enums](https://ember-workbench.dev/real-enums/) for TanStack Query: a `select` that turns
 wire values into enum instances.
 
 ```bash
