@@ -12,10 +12,7 @@
     <!-- Link previews (Slack, X, LinkedIn, iMessage). The card's source is docs/social-card.html. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="real-enums" />
-    <meta
-      property="og:title"
-      content="real-enums: your API sends strings, your UI gets real enums"
-    />
+    <meta property="og:title" content="real-enums: turn API strings into enums with behaviour" />
     <meta
       property="og:description"
       content="Enums that are real classes, for TypeScript. Labels, CSS classes and transitions are getters on the value. Adapters for WarpDrive, ember-data, TanStack Query, SWR, RTK Query, Apollo and urql."
@@ -33,16 +30,11 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
     />
-    <!-- Code blocks are dark in both schemes, like an editor, so one theme. -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -345,8 +337,8 @@
             </svg>
             <h3>Lenient, or strict</h3>
             <p>
-              A state the client does not know yet reads <code>undefined</code>, not a crash. For
-              strict validation, use a Standard Schema validator.
+              A state the client does not know yet reads <code>undefined</code>, and the app
+              continues. For strict validation, use a Standard Schema validator.
             </p>
           </article>
         </div>
@@ -635,7 +627,7 @@ const schema = realEnum(OrderState)</code></pre>
 
       <section id="examples">
         <p class="eyebrow">Playground</p>
-        <h2>Try it live</h2>
+        <h2>Six example apps</h2>
         <p>
           Six apps show the same orders screen. You can open each one on StackBlitz, in your
           browser. Only the data wiring differs. The badge, the button copy and the filter all come
