@@ -275,7 +275,14 @@
     <main class="container">
       <section id="why">
         <p class="eyebrow">Why</p>
-        <h2>Put the label and the colour on the value</h2>
+        <h2>
+          Put the label and the colour on the value<a
+            class="section-link"
+            href="#why"
+            aria-label="Link to “Put the label and the colour on the value”"
+            >#</a
+          >
+        </h2>
         <p>
           A status that arrives as a string gets the same <code>if</code> ladder in every template
           that shows it. Over time, the copies become different. Put the answers on the value once.
@@ -354,7 +361,14 @@
 
       <section id="install">
         <p class="eyebrow">Define one</p>
-        <h2>An enum is a class with static members</h2>
+        <h2>
+          An enum is a class with static members<a
+            class="section-link"
+            href="#install"
+            aria-label="Link to “An enum is a class with static members”"
+            >#</a
+          >
+        </h2>
         <p>
           Each value is a static instance. Declare it with <code>Cls.of(value)</code>. Everything
           else is an ordinary getter, so it can be as complex as the domain needs.
@@ -405,7 +419,14 @@ JSON.stringify({ state: OrderState.Shipped }) // '{"state":"shipped"}'</code></p
 
       <section id="match">
         <p class="eyebrow">Branch on it</p>
-        <h2>The compiler checks that you handle each case</h2>
+        <h2>
+          The compiler checks that you handle each case<a
+            class="section-link"
+            href="#match"
+            aria-label="Link to “The compiler checks that you handle each case”"
+            >#</a
+          >
+        </h2>
         <p>
           The compiler checks <code>match</code>, like Scala's <code>match</code> on a sealed type.
           Cases are the static members, and one case can take several. <code>.otherwise()</code> is
@@ -458,7 +479,14 @@ statusText(OrderState.Returned) // undefined, and no one is told</code></pre>
 
       <section id="ember">
         <p class="eyebrow">Ember</p>
-        <h2>WarpDrive and ember-data</h2>
+        <h2>
+          WarpDrive and ember-data<a
+            class="section-link"
+            href="#ember"
+            aria-label="Link to “WarpDrive and ember-data”"
+            >#</a
+          >
+        </h2>
         <p>
           <code>@real-enums/warp-drive</code> has a Transformation for schema records and a
           transform for <code>@attr</code> on Models. Both turn the cached string into an enum on
@@ -540,7 +568,14 @@ export default class Order extends Model {
 
       <section id="react">
         <p class="eyebrow">React</p>
-        <h2>Adapters for React data libraries</h2>
+        <h2>
+          Adapters for React data libraries<a
+            class="section-link"
+            href="#react"
+            aria-label="Link to “Adapters for React data libraries”"
+            >#</a
+          >
+        </h2>
         <p>
           Each adapter is a few lines over one shared mapper. Its tests use the real library: a real
           <code>QueryClient</code>, a real Redux store, a real <code>InMemoryCache</code>, a real
@@ -635,7 +670,11 @@ const schema = realEnum(OrderState)</code></pre>
 
       <section id="examples">
         <p class="eyebrow">Playground</p>
-        <h2>Try it live</h2>
+        <h2>
+          Try it live<a class="section-link" href="#examples" aria-label="Link to “Try it live”"
+            >#</a
+          >
+        </h2>
         <p>
           Six apps show the same orders screen. You can open each one on StackBlitz, in your
           browser. Only the data wiring differs. The badge, the button copy and the filter all come
@@ -730,7 +769,11 @@ const schema = realEnum(OrderState)</code></pre>
 
       <section id="api">
         <p class="eyebrow">Reference</p>
-        <h2>API reference</h2>
+        <h2>
+          API reference<a class="section-link" href="#api" aria-label="Link to “API reference”"
+            >#</a
+          >
+        </h2>
         <div class="overflow-auto">
           <table class="striped">
             <thead>
