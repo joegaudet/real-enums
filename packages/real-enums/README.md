@@ -244,6 +244,51 @@ setTranslator(undefined) // back to English
 (ember-joinery, ember-formwright), so one adapter (gettext, i18next, FormatJS, Lingui) serves
 them all. real-enums declares the types itself and has no i18n dependency.
 
+### Unknown values: `setOnUnknown`
+
+An API can send a value that the enum does not have yet. The lookup returns `undefined`, and
+nothing else happens. To hear about it, set one callback at startup:
+
+```ts
+import { setOnUnknown } from '@real-enums/core'
+
+setOnUnknown((info, raw) => {
+  // info: { name: 'OrderState', key: undefined, operation: 'parse' }
+  // raw: 'refunded'
+  console.warn(`Unknown ${info.key ?? info.name} value in ${info.operation}`)
+})
+
+setOnUnknown(undefined) // off again
+```
+
+The signature is `(info: { name: string; key: string | undefined; operation }, raw: unknown) => void`.
+
+- `info.name` is the class name, and `info.key` is the enum's `static i18n` key, if it has
+  one. Minifiers rename classes, so prefer the key in production.
+- `info.operation` says which lookup missed: `'valueFor'`, `'parse'` (a codec, so every
+  adapter), `'mapFields'` or `'validate'` (`realEnum`).
+- `raw` is a separate argument on purpose. It is server data or user input: it can be personal,
+  and it has no limit on length or variety. Never put it in a span name, an event name or a
+  metric label. If you record it, shorten it and record it as an attribute.
+- The result of the lookup does not change: `valueFor`, `codec().parse` and `mapFields` still
+  give `undefined`, and `realEnum` still gives an issue. An error the callback throws is
+  dropped. `null` and `undefined` are missing, not unknown, so they report nothing.
+- With no callback set, nothing changes and no extra work is done.
+
+real-enums has no telemetry dependency. To get an OpenTelemetry event, write it in your app:
+
+```ts
+import { trace } from '@opentelemetry/api'
+import { setOnUnknown } from '@real-enums/core'
+
+setOnUnknown(info => {
+  trace.getActiveSpan()?.addEvent('enum.unknown', {
+    'enum.name': info.key ?? info.name,
+    'enum.operation': info.operation,
+  })
+})
+```
+
 ## Upgrading from 1.x
 
 - `valueFor` and `codec()` are typed to the subclass, and `valueFor` takes an instance too.

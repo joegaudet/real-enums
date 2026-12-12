@@ -1,5 +1,6 @@
 import { isObject } from '@sindresorhus/is'
 import { matcher, type MatchOf, type Members } from './match.js'
+import { lookup, reportUnknown } from './on-unknown.js'
 
 /**
  * Any subclass of {@link Enum}, as a value: `OrderState`, not `OrderState.Open`. Typed by its
@@ -125,10 +126,15 @@ export class Enum extends String {
     return Object.values(this).filter(member => member instanceof this)
   }
 
-  /** The instance whose value is `raw`, or `undefined`. Passing an instance returns it. */
+  /**
+   * The instance whose value is `raw`, or `undefined`. Passing an instance returns it. A miss
+   * goes to the {@link setOnUnknown} callback, if one is set.
+   */
   static valueFor<T extends Enum>(this: EnumClass<T>, raw: string | T): T | undefined {
     const key = String(raw)
-    return this.values.find((member: T) => member.value === key)
+    const found = this.values.find((member: T) => member.value === key)
+    if (found === undefined) reportUnknown(this, raw)
+    return found
   }
 
   /**
@@ -162,7 +168,7 @@ export class Enum extends String {
    */
   static codec<T extends Enum>(this: EnumClass<T>): EnumCodec<T> {
     return {
-      parse: raw => (raw == null ? undefined : this.valueFor(raw)),
+      parse: raw => (raw == null ? undefined : lookup(this, raw, 'parse')),
       serialize: value => (value == null ? null : String(value)),
     }
   }
@@ -213,4 +219,10 @@ export function isNot(): PredicateDecorator {
 
 export type { Match, MatchOf, Members } from './match.js'
 export { mapFields, type FieldMap } from './map-fields.js'
+export {
+  setOnUnknown,
+  type OnUnknown,
+  type UnknownInfo,
+  type UnknownOperation,
+} from './on-unknown.js'
 export { realEnum, type StandardSchemaResult, type StandardSchemaV1 } from './standard-schema.js'

@@ -848,6 +848,13 @@ const schema = realEnum(OrderState)</code></pre>
                   <code>messagesFor</code> lists the messages for a catalog.
                 </td>
               </tr>
+              <tr>
+                <th scope="row"><code>setOnUnknown(fn)</code></th>
+                <td>
+                  Calls <code>fn(info, raw)</code> for a value that is not a member. The result of
+                  the lookup does not change.
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>

@@ -1,5 +1,6 @@
 import { isString } from '@sindresorhus/is'
 import type { Enum, EnumClass } from './index.js'
+import { lookup, reportUnknown } from './on-unknown.js'
 
 /**
  * The Standard Schema v1 interface, copied rather than depended on, as the spec recommends.
@@ -34,11 +35,13 @@ export function realEnum<T extends Enum>(cls: EnumClass<T>): StandardSchemaV1<st
       vendor: 'real-enums',
       validate(value) {
         const found = isString(value)
-          ? (cls.valueFor(value) as T | undefined)
+          ? lookup(cls, value, 'validate')
           : cls.values.includes(value)
             ? (value as T)
             : undefined
         if (found) return { value: found }
+        // A string that missed is already reported, by the lookup.
+        if (!isString(value)) reportUnknown(cls, value, 'validate')
         return { issues: [{ message: `Expected one of: ${cls.values.join(', ')}` }] }
       },
     },

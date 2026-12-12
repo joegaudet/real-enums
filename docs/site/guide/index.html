@@ -77,6 +77,7 @@
             <li><a href="#codegen">Generate enums from a contract</a></li>
             <li><a href="#validation">Validation</a></li>
             <li><a href="#i18n">Translating labels</a></li>
+            <li><a href="#unknown">Unknown values</a></li>
             <li><a href="#agents">For AI agents</a></li>
           </ul>
           <p class="eyebrow">Reference</p>
@@ -440,6 +441,52 @@ export const messages = messagesFor(Priority)</code></pre>
         </p>
       </section>
 
+      <section id="unknown">
+        <p class="eyebrow">Going further</p>
+        <h2>Unknown values</h2>
+        <p>
+          An API can send a value that the enum does not have yet. The lookup returns
+          <code>undefined</code>, and nothing else happens. To hear about it, set one callback at
+          startup. It gets the enum and the operation, then the raw value as a separate argument.
+        </p>
+        <pre><code class="language-typescript">import { setOnUnknown } from '@real-enums/core'
+
+setOnUnknown((info, raw) =&gt; {
+  // info: { name: 'OrderState', key: undefined, operation: 'parse' }
+  // raw: 'refunded'
+  console.warn(`Unknown ${info.key ?? info.name} value in ${info.operation}`)
+})</code></pre>
+        <p>
+          <code>info.key</code> is the enum's <code>static i18n</code> key. Prefer it to
+          <code>info.name</code> in production, because minifiers rename classes. The operation is
+          <code>'valueFor'</code>, <code>'parse'</code> (a codec, so every adapter),
+          <code>'mapFields'</code> or <code>'validate'</code>.
+        </p>
+        <p>
+          The raw value is server data or user input. It can be personal, and it has no limit on
+          length or variety. Do not put it in a span name, an event name or a metric label. If you
+          record it, shorten it and record it as an attribute.
+        </p>
+        <p>
+          The result of the lookup does not change. The library drops an error that the callback
+          throws. <code>null</code> and <code>undefined</code> are missing values, so they report
+          nothing. With no callback set, nothing changes.
+        </p>
+        <p>
+          real-enums has no telemetry dependency. To get an OpenTelemetry event, write it in your
+          app:
+        </p>
+        <pre><code class="language-typescript">import { trace } from '@opentelemetry/api'
+import { setOnUnknown } from '@real-enums/core'
+
+setOnUnknown(info =&gt; {
+  trace.getActiveSpan()?.addEvent('enum.unknown', {
+    'enum.name': info.key ?? info.name,
+    'enum.operation': info.operation,
+  })
+})</code></pre>
+      </section>
+
       <section id="agents">
         <p class="eyebrow">Going further</p>
         <h2>For AI agents</h2>
@@ -539,6 +586,13 @@ export const messages = messagesFor(Priority)</code></pre>
                 <td>
                   Translated labels: a key opts the enum in, the translator translates, and
                   <code>messagesFor</code> lists the messages for a catalog.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>setOnUnknown(fn)</code></th>
+                <td>
+                  Calls <code>fn(info, raw)</code> for a value that is not a member. The result of
+                  the lookup does not change.
                 </td>
               </tr>
             </tbody>

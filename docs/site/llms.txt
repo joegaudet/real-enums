@@ -39,6 +39,9 @@ data-layer adapters are `@real-enums/warp-drive`, `@real-enums/tanstack-query`,
     `setTranslator(translator)` once at startup. Do not override `label` with a translation
     lookup. Never derive the key from the class name (minifiers rename classes). List an
     enum's messages for a catalog with `messagesFor(Cls)`.
+11. To learn about a value that is not a member, call `setOnUnknown((info, raw) => ...)` once
+    at startup. `info` is `{ name, key, operation }`. `raw` can be personal data: never put it
+    in a span name, an event name or a metric label. Do not add a check after each lookup.
 
 ## Example
 
