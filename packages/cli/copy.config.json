@@ -14,7 +14,8 @@
   "notes": [
     {
       "unless": "@real-enums/warp-drive",
-      "text": "With a copy of warp-drive and no @real-enums/warp-drive, your Ember app has no `enum` transform. For @attr('enum'), add app/transforms/enum.js: export { EnumTransform as default } from '../real-enums/warp-drive/legacy'"
+      "items": ["warp-drive"],
+      "text": "Your Ember app has no `enum` transform without @real-enums/warp-drive. For @attr('enum'), add app/transforms/enum.js: export { EnumTransform as default } from '../real-enums/warp-drive/legacy'"
     }
   ]
 }
